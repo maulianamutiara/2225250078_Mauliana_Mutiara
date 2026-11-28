@@ -42,7 +42,9 @@ function devApi(env: ProxyEnv): Plugin {
  * PWA: aplikasi bisa dipasang di HP (ikon di layar utama, layar penuh) dan materi + soal
  * tetap jalan tanpa internet. Mediator AI (/api/chat) tetap butuh internet dan tidak disimpan.
  */
-const pwa = VitePWA({
+const pwa = (mode: string) => VitePWA({
+  // Di APK Android tidak perlu service worker (isi aplikasi sudah ada di dalam APK).
+  disable: mode === 'android',
   registerType: 'autoUpdate',
   includeAssets: ['favicon.png', 'apple-touch-icon.png'],
   manifest: {
@@ -73,7 +75,7 @@ const pwa = VitePWA({
 });
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), devApi(loadEnv(mode, process.cwd(), '') as ProxyEnv), pwa],
+  plugins: [react(), devApi(loadEnv(mode, process.cwd(), '') as ProxyEnv), pwa(mode)],
   // './' agar aset tetap jalan saat dibungkus Capacitor (Android) atau di-hosting di subfolder
   base: './',
   test: {

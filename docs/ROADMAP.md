@@ -70,7 +70,7 @@ Perkiraan total: **±10 minggu** kerja paruh waktu. Sesuaikan dengan jadwal skri
 
 ## Fase 5 — Platform (minggu 8)
 - [x] PWA (manifest, ikon, offline) + kartu "📲 Pasang di HP" di Pengaturan
-- [ ] Capacitor Android → APK debug
+- [x] Capacitor Android → APK debug, dibuat otomatis oleh GitHub Actions (`.github/workflows/android.yml`) dan terbit di Releases `apk-terbaru`
 - [x] Deploy web (Vercel, dengan Mediator AI; GitHub Pages tanpa AI)
 - [ ] Ekspor data penelitian (F15)
 

@@ -34,6 +34,9 @@ function allowRequest(id: string, now = Date.now()): boolean {
   return true;
 }
 
+/** Asal halaman aplikasi Android (Capacitor). Selalu diizinkan agar APK bisa memakai Mediator. */
+const APP_ORIGINS = ['https://localhost', 'capacitor://localhost'];
+
 function originAllowed(req: Request, origin: string | null, allowed: string[]): boolean {
   if (!origin) return true; // permintaan non-browser / same-origin tanpa Origin
   try {
@@ -41,7 +44,7 @@ function originAllowed(req: Request, origin: string | null, allowed: string[]): 
   } catch {
     return false;
   }
-  return allowed.includes(origin);
+  return allowed.includes(origin) || APP_ORIGINS.includes(origin);
 }
 
 function corsHeaders(origin: string | null, ok: boolean): Record<string, string> {

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RelaSI Pintar</string>
+    <string name="title_activity_main">RelaSI Pintar</string>
+    <string name="package_name">id.relasipintar.app</string>
+    <string name="custom_url_scheme">id.relasipintar.app</string>
+</resources>

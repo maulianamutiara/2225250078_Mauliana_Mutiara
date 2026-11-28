@@ -1,0 +1,53 @@
+# Setiap push ke main: tes → build mode Android → APK debug → terbit di halaman Releases.
+# Unduh: https://github.com/maulianamutiara/2225250078_Mauliana_Mutiara/releases/tag/apk-terbaru
+name: Buat APK Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm test
+      # Build web mode "android" (Mediator → server Vercel, tanpa service worker) lalu salin ke proyek Android
+      - run: npm run build:android
+      - name: Rakit APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Terbitkan APK di halaman Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk RelaSI-Pintar.apk
+          gh release delete apk-terbaru --yes --cleanup-tag || true
+          gh release create apk-terbaru RelaSI-Pintar.apk \
+            --target "${{ github.sha }}" \
+            --title "RelaSI Pintar — APK Android terbaru" \
+            --notes "APK otomatis dari commit ${{ github.sha }} (build #${{ github.run_number }}). Unduh RelaSI-Pintar.apk lalu pasang di HP Android (izinkan 'instal dari sumber tidak dikenal'). Jika gagal memperbarui, hapus dulu versi lama."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RelaSI-Pintar-apk
+          path: RelaSI-Pintar.apk

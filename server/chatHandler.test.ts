@@ -138,3 +138,11 @@ describe('daftar model cadangan', () => {
     expect(sent.models).toEqual(['a/x:free', 'b/y:free']);
   });
 });
+
+describe('aplikasi Android (APK)', () => {
+  it('asal https://localhost (Capacitor) diizinkan memakai Mediator', async () => {
+    const res = await handleChat(post(body, { origin: 'https://localhost' }), env, okUpstream());
+    expect(res.status).toBe(200);
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://localhost');
+  });
+});

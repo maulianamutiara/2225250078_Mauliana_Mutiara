@@ -17,6 +17,13 @@ Materi dan latihan dibangun pada fase berikutnya — lihat `docs/ROADMAP.md`.
 - Aplikasi tanpa Mediator AI (GitHub Pages): https://maulianamutiara.github.io/2225250078_Mauliana_Mutiara/
 - Kode di GitHub: https://github.com/maulianamutiara/2225250078_Mauliana_Mutiara
 
+## Aplikasi Android (APK)
+- **Unduh APK terbaru:** https://github.com/maulianamutiara/2225250078_Mauliana_Mutiara/releases/tag/apk-terbaru
+- APK dibuat otomatis oleh GitHub setiap ada perubahan di `main` (tidak perlu Android Studio).
+- Di APK, Mediator AI memakai server Vercel (alamat di `.env.android`); materi dan soal jalan tanpa internet.
+- Pasang di HP: unduh `RelaSI-Pintar.apk` → buka → izinkan "instal dari sumber tidak dikenal".
+  Bila gagal memperbarui, hapus dulu aplikasi versi lama.
+
 ## Menjalankan Aplikasi
 Butuh **Node.js** (versi LTS). Buka terminal di folder ini, lalu:
 
