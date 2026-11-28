@@ -75,3 +75,27 @@ tahap-tahap itu secara eksplisit, sehingga instrumen sebaiknya menulis perintah 
 ## 5. Tindak lanjut di aplikasi (sudah dikerjakan)
 Kelima kesulitan (UC1–UC5) menjadi fitur "💡 Kebiasaan baik" di tahap soal literasi dan aturan tambahan
 Asisten Belajar. Rinciannya di `COGNITIVE_LOAD.md` bagian 3b dan `src/content/trialFindings.ts`.
+
+## 6. Kuesioner Cognitive Load (skala usaha mental Paas 1–9)
+
+Diisi S01 di akhir setiap pertemuan (10 butir: 3 extraneous, 3 intrinsic, 4 germane).
+Pertemuan 1: kuis Mathematical Literacy materi Relasi. Pertemuan 2: latihan dan pembahasan soal.
+
+| Butir | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pertemuan 1 | 4 | 3 | 4 | 6 | 7 | 6 | 7 | 7 | 7 | 6 |
+| Pertemuan 2 | 3 | 3 | 3 | 5 | 6 | 5 | 8 | 8 | 8 | 7 |
+
+| Komponen | Pertemuan 1 | Pertemuan 2 | Rerata | Harapan |
+|---|---|---|---|---|
+| Extraneous (butir 1–3) | 3,67 | 3,00 | **3,33** | rendah ✓ |
+| Intrinsic (butir 4–6) | 6,33 | 5,33 | **5,83** | sesuai kesulitan materi |
+| Germane (butir 7–10) | 6,75 | 7,75 | **7,25** | tinggi ✓ |
+
+**Penafsiran.** Extraneous rendah dan turun: cara penyajian tidak membebani. Intrinsic turun setelah latihan
+dan pembahasan: materi relasi terasa lebih terkelola. Germane tinggi dan naik: siswa makin banyak
+berusaha membangun pemahaman. Pola ini sesuai tujuan desain beban kognitif dan sejalan dengan
+skor literasi 20/24 (hasil akhir benar, kelemahan pada penulisan proses: UC1–UC5).
+
+Butir 5 (menyelesaikan soal) paling tinggi di kelompok intrinsic pada kedua pertemuan (7 lalu 6),
+konsisten dengan temuan bahwa langkah penyelesaian (himpunan A/B, Cartesius) masih menjadi tantangan.
