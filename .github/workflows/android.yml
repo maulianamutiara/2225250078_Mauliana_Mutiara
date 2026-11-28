@@ -27,7 +27,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: npm test
       # Build web mode "android" (Mediator → server Vercel, tanpa service worker) lalu salin ke proyek Android
