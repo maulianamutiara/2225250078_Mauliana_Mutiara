@@ -5,6 +5,7 @@ import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { useInstallPrompt } from '../lib/installPrompt';
 import { useAiSettings } from '../store/aiSettings';
+import { useProgress } from '../store/progress';
 
 /**
  * S13 — Pengaturan: kode akses kelas (opsional) dan uji koneksi Mediator AI.
@@ -44,6 +45,8 @@ export function SettingsScreen() {
       <h1 className="text-2xl font-bold">⚙️ Pengaturan</h1>
 
       <InstallCard />
+
+      <StudentCodeCard />
 
       <Card className="space-y-2">
         <p className="font-bold">🤖 Mediator AI (DeepSeek)</p>
@@ -117,6 +120,51 @@ function InstallCard() {
         <p>Di Chrome, ketuk menu ⋮ lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".</p>
       )}
       <p className="text-sm text-muted">Materi dan soal tetap jalan tanpa internet. Mediator AI butuh internet.</p>
+    </Card>
+  );
+}
+
+/** Kode siswa (opsional) untuk data penelitian — diisi guru, bukan nama asli. */
+function StudentCodeCard() {
+  const savedCode = useProgress((s) => s.studentCode);
+  const setStudentCode = useProgress((s) => s.setStudentCode);
+  const [code, setCode] = useState(savedCode ?? '');
+  const [saved, setSaved] = useState(false);
+
+  const save = (e: FormEvent) => {
+    e.preventDefault();
+    setStudentCode(code);
+    setSaved(true);
+  };
+
+  return (
+    <Card>
+      <form onSubmit={save} className="space-y-2">
+        <label htmlFor="kode-siswa" className="block font-bold">
+          👤 Kode siswa (opsional)
+        </label>
+        <input
+          id="kode-siswa"
+          value={code}
+          onChange={(e) => {
+            setCode(e.target.value);
+            setSaved(false);
+          }}
+          maxLength={10}
+          autoComplete="off"
+          placeholder="Contoh: S01"
+          className="min-h-touch w-full rounded-xl border-2 border-line bg-white px-3 uppercase focus:border-brand focus:outline-none"
+        />
+        <p className="text-sm text-muted">Untuk data penelitian. Pakai kode dari guru, bukan nama asli.</p>
+        <Button type="submit" variant="secondary">
+          Simpan kode
+        </Button>
+        {saved && (
+          <p role="status" className="font-bold text-ok">
+            ✓ Kode tersimpan di perangkat ini.
+          </p>
+        )}
+      </form>
     </Card>
   );
 }

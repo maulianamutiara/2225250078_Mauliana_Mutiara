@@ -30,7 +30,7 @@
 ## 3. Daftar Layar
 | ID | Layar | Isi |
 |---|---|---|
-| S1 | Splash & pilih nama/kode | Input kode siswa opsional (mis. S01) |
+| S1 | Splash | Judul + tombol "Mulai Belajar" saja (tanpa isian). Kode siswa opsional diisi guru di ⚙️ Pengaturan |
 | S2 | Beranda / Peta Belajar | Jalur topik 0–6, status terkunci/terbuka, bintang |
 | S3 | Layar Materi | Ilustrasi/animasi + ≤ 3 kalimat + tombol Lanjut |
 | S4 | Contoh Langkah demi Langkah | Diagram + penjelasan langkah aktif, tombol "Langkah berikutnya" |
