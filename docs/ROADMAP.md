@@ -66,7 +66,7 @@ Perkiraan total: **±10 minggu** kerja paruh waktu. Sesuaikan dengan jadwal skri
 - [x] Skoring S01 dengan Pedoman Penskoran resmi (20/24, nilai 83,3)
 - [x] Temuan S01 (UC1–UC5) → "Kebiasaan baik" per tahap + aturan Asisten Belajar
 - [x] Mediator AI aktif di Vercel (OpenRouter gratis; bisa diganti DeepSeek resmi lewat env)
-- [ ] Konfirmasi dosen: model gratis vs DeepSeek resmi
+- [x] Konfirmasi dosen: model AI gratis (OpenRouter) **diizinkan** — dipakai untuk penelitian
 
 ## Fase 5 — Platform (minggu 8)
 - [x] PWA (manifest, ikon, offline) + kartu "📲 Pasang di HP" di Pengaturan

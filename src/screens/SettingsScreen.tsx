@@ -57,8 +57,8 @@ export function SettingsScreen() {
       <ResearchDataCard />
 
       <Card className="space-y-2">
-        <p className="font-bold">🤖 Mediator AI (DeepSeek)</p>
-        <p>Kunci DeepSeek disimpan aman di server, bukan di HP atau di GitHub.</p>
+        <p className="font-bold">🤖 Mediator AI (Asisten Belajar)</p>
+        <p>Kunci AI disimpan aman di server, bukan di HP atau di GitHub.</p>
         <p className="text-sm text-muted">Jika guru memberi kode akses kelas, isi di bawah.</p>
       </Card>
 
@@ -95,9 +95,9 @@ export function SettingsScreen() {
       <Card className="space-y-1">
         <p className="font-bold">Untuk guru: cara mengaktifkan Mediator</p>
         <ol className="list-decimal space-y-1 pl-5">
-          <li>Buat kunci di platform.deepseek.com (menu API Keys), lalu isi saldo.</li>
+          <li>Buat kunci gratis di openrouter.ai (menu Keys).</li>
           <li>Di Vercel, buka proyek → Settings → Environment Variables.</li>
-          <li>Tambahkan DEEPSEEK_API_KEY berisi kunci itu, lalu Redeploy.</li>
+          <li>Isi DEEPSEEK_API_KEY (kunci), DEEPSEEK_BASE_URL, dan DEEPSEEK_MODEL (lihat README), lalu Redeploy.</li>
         </ol>
         <p className="text-sm text-muted">Tanpa Mediator, semua materi dan soal tetap bisa dipakai.</p>
       </Card>

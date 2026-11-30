@@ -15,11 +15,11 @@ export type AiErrorKind =
 
 const MESSAGES: Record<AiErrorKind, string> = {
   unavailable: 'Mediator AI tidak tersedia di alamat ini. Buka aplikasi lewat alamat utama (Vercel).',
-  'not-configured': 'Mediator AI belum diaktifkan: guru perlu memasang kunci DeepSeek di server.',
+  'not-configured': 'Mediator AI belum diaktifkan: guru perlu memasang kunci AI di server.',
   access: 'Kode akses kelas salah atau belum diisi. Minta kodenya ke guru, lalu isi di ⚙️ Pengaturan.',
-  balance: 'Saldo DeepSeek habis. Guru perlu mengisi saldo di platform.deepseek.com.',
-  rate: 'Terlalu banyak pertanyaan dalam waktu singkat. Tunggu sebentar, lalu coba lagi.',
-  'upstream-auth': 'Kunci DeepSeek di server tidak valid. Hubungi guru.',
+  balance: 'Saldo atau kuota layanan AI habis. Coba lagi besok atau hubungi guru.',
+  rate: 'Asisten Belajar sedang ramai. Tunggu 1–2 menit, lalu coba lagi.',
+  'upstream-auth': 'Kunci AI di server tidak valid. Hubungi guru.',
   timeout: 'Mediator terlalu lama menjawab. Periksa internet, lalu coba lagi.',
   network: 'Tidak bisa terhubung ke Mediator. Periksa koneksi internet.',
   server: 'Server Mediator sedang bermasalah. Coba lagi nanti.',
