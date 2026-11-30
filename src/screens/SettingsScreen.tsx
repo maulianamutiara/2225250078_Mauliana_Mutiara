@@ -124,7 +124,7 @@ function InstallCard() {
   );
 }
 
-/** Kode siswa (opsional) untuk data penelitian — diisi guru, bukan nama asli. */
+/** Ubah kode siswa (wajib, tidak boleh dikosongkan) — untuk data penelitian, bukan nama asli. */
 function StudentCodeCard() {
   const savedCode = useProgress((s) => s.studentCode);
   const setStudentCode = useProgress((s) => s.setStudentCode);
@@ -141,7 +141,7 @@ function StudentCodeCard() {
     <Card>
       <form onSubmit={save} className="space-y-2">
         <label htmlFor="kode-siswa" className="block font-bold">
-          👤 Kode siswa (opsional)
+          👤 Kode siswa
         </label>
         <input
           id="kode-siswa"
@@ -156,7 +156,7 @@ function StudentCodeCard() {
           className="min-h-touch w-full rounded-xl border-2 border-line bg-white px-3 uppercase focus:border-brand focus:outline-none"
         />
         <p className="text-sm text-muted">Untuk data penelitian. Pakai kode dari guru, bukan nama asli.</p>
-        <Button type="submit" variant="secondary">
+        <Button type="submit" variant="secondary" disabled={!code.trim()}>
           Simpan kode
         </Button>
         {saved && (

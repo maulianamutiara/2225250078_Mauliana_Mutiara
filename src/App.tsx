@@ -3,6 +3,7 @@ import { SplashScreen } from './screens/SplashScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { TopicScreen } from './screens/TopicScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
+import { RequireStudentCode, StudentCodeScreen } from './screens/StudentCodeScreen';
 
 const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true };
 
@@ -12,8 +13,9 @@ export default function App() {
     <HashRouter future={routerFuture}>
       <Routes>
         <Route path="/" element={<SplashScreen />} />
-        <Route path="/beranda" element={<HomeScreen />} />
-        <Route path="/topik/:id" element={<TopicScreen />} />
+        <Route path="/kode" element={<StudentCodeScreen />} />
+        <Route path="/beranda" element={<RequireStudentCode><HomeScreen /></RequireStudentCode>} />
+        <Route path="/topik/:id" element={<RequireStudentCode><TopicScreen /></RequireStudentCode>} />
         <Route path="/pengaturan" element={<SettingsScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
