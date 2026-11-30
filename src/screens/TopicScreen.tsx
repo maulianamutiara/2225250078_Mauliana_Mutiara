@@ -15,6 +15,7 @@ import type { TopicContent } from '../content/types';
 import { starsForProblem, starsForTopic } from '../domain/grading';
 import { starsForScore } from '../domain/literacy';
 import type { StarCount } from '../domain/types';
+import { playSound } from '../lib/sound';
 import { useProgress } from '../store/progress';
 
 export function TopicScreen() {
@@ -77,6 +78,11 @@ function TopicRunner({ content, title }: { content: TopicContent; title: string 
   const navigate = useNavigate();
   const recordAttempt = useProgress((s) => s.recordAttempt);
   const setStars = useProgress((s) => s.setStars);
+  /** Simpan bintang topik; efek suara bintang bila mendapat minimal 1 bintang. */
+  const award = (stars: StarCount) => {
+    setStars(String(content.topicId), stars);
+    if (stars > 0) playSound('star');
+  };
   const addReflection = useProgress((s) => s.addReflection);
 
   const [phase, setPhase] = useState<Phase>('lesson');
@@ -138,7 +144,7 @@ function TopicRunner({ content, title }: { content: TopicContent; title: string 
     if (qi + 1 < problems.length) {
       setQi(qi + 1);
     } else {
-      setStars(String(content.topicId), starsForTopic(next));
+      award(starsForTopic(next));
       setPhase('result');
     }
   };
@@ -178,7 +184,7 @@ function TopicRunner({ content, title }: { content: TopicContent; title: string 
           onComplete={(r) => {
             const total = r.reduce((s, x) => s + x.score, 0);
             setLitResults(r);
-            setStars(String(content.topicId), starsForScore(total, litMax));
+            award(starsForScore(total, litMax));
             setPhase('result');
           }}
         />

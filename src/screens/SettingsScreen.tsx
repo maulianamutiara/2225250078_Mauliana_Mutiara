@@ -7,6 +7,8 @@ import { useInstallPrompt } from '../lib/installPrompt';
 import { attemptsCsv, exportFileName, progressJson, reflectionsCsv, summarize } from '../lib/researchExport';
 import { saveTextFile } from '../lib/saveFile';
 import { useAiSettings } from '../store/aiSettings';
+import { playSound } from '../lib/sound';
+import { usePreferences } from '../store/preferences';
 import { useProgress } from '../store/progress';
 
 /**
@@ -47,6 +49,8 @@ export function SettingsScreen() {
       <h1 className="text-2xl font-bold">⚙️ Pengaturan</h1>
 
       <InstallCard />
+
+      <SoundCard />
 
       <StudentCodeCard />
 
@@ -220,6 +224,43 @@ function ResearchDataCard() {
         </p>
       )}
       <p className="text-xs text-muted">Data hanya ada di perangkat ini. Unduh setelah siswa selesai belajar.</p>
+    </Card>
+  );
+}
+
+/** Efek suara umpan balik (bukan musik latar): bawaan mati. */
+function SoundCard() {
+  const soundOn = usePreferences((s) => s.soundOn);
+  const setSoundOn = usePreferences((s) => s.setSoundOn);
+  return (
+    <Card className="space-y-2">
+      <label className="flex min-h-touch cursor-pointer items-center justify-between gap-3">
+        <span className="font-bold">{soundOn ? '🔊' : '🔇'} Efek suara</span>
+        <input
+          type="checkbox"
+          role="switch"
+          checked={soundOn}
+          onChange={(e) => {
+            setSoundOn(e.target.checked);
+            if (e.target.checked) playSound('correct', true);
+          }}
+          className="h-6 w-6 accent-brand"
+        />
+      </label>
+      <p className="text-sm text-muted">Bunyi pendek saat jawaban dicek dan saat mendapat bintang. Tanpa musik latar.</p>
+      {soundOn && (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" className="text-sm" onClick={() => playSound('correct')}>
+            ▶ Benar
+          </Button>
+          <Button variant="ghost" className="text-sm" onClick={() => playSound('wrong')}>
+            ▶ Belum tepat
+          </Button>
+          <Button variant="ghost" className="text-sm" onClick={() => playSound('star')}>
+            ▶ Bintang
+          </Button>
+        </div>
+      )}
     </Card>
   );
 }

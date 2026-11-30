@@ -99,6 +99,12 @@
 - **Sudah dibuat:** `src/content/animation.ts` (rencana & batas 30 detik, diuji), `useStepPlayer` (▶ ⏸ ⏭ ↺),
   visual `convert` (panah → pasangan, pasangan → noktah dengan garis bantu dari kedua sumbu), keterangan singkat di dekat gambar.
 
+## 6b. Efek Suara
+- **Tanpa musik latar** (prinsip koherensi: musik menambah beban ekstrinsik dan mengganggu membaca soal).
+- Hanya **efek suara pendek** (< 0,5 detik) sebagai umpan balik: benar, belum tepat, dan mendapat bintang.
+- Dibuat dengan Web Audio API (tanpa file). **Bawaan mati**; dinyalakan di ⚙️ Pengaturan → 🔊 Efek suara.
+- Selama penelitian dibiarkan **mati** agar kondisi pembelajaran Siswa 2 tidak tercampur faktor suara.
+
 ## 7. Aksesibilitas & Keterbacaan
 - Kontras minimal 4.5:1; tidak mengandalkan warna saja.
 - Ukuran teks dapat diperbesar (A− / A+).

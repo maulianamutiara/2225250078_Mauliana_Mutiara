@@ -7,6 +7,7 @@ import { detectMisconceptions, gradePairs } from '../../domain/grading';
 import { gradeMulti, gradeNumbers } from '../../domain/literacy';
 import { formatPairs, hasPair, samePair, sortPairs } from '../../domain/relation';
 import type { MisconceptionCode, Pair, Relation } from '../../domain/types';
+import { playSound } from '../../lib/sound';
 import { FeedbackButton } from '../ai/FeedbackButton';
 import { MediatorChat, type AiTurn } from '../ai/MediatorChat';
 import { ArrowDiagram, type PairMarks } from '../diagrams/ArrowDiagram';
@@ -125,6 +126,7 @@ export function ProblemView({ problem, onDone, context }: ProblemViewProps) {
       });
     }
 
+    playSound(correct ? 'correct' : 'wrong');
     if (correct) {
       setStatus('correct');
       setFeedback([praise[problem.id.length % praise.length]]);
