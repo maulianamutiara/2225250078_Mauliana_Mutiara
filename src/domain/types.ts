@@ -29,6 +29,9 @@ export interface Attempt {
   evidence?: string;
   /** Bantuan Asisten Belajar di soal ini: jenis kesulitan, tingkat petunjuk (1–4), jenis beban kognitif. */
   aiHelp?: { difficulty: string; level: number; load?: string; at: string }[];
+  /** Skor tahap soal literasi menurut pedoman penskoran (Topik 7). */
+  score?: number;
+  maxScore?: number;
 }
 
 export interface Reflection {

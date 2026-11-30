@@ -131,4 +131,6 @@ Browser (src/ai/client.ts) ──POST /api/chat──▶ api/chat.ts (Vercel) �
 
 ## 6. Privasi & Data Penelitian
 - Satu-satunya server adalah perantara Mediator AI (tidak menyimpan apa pun); tidak ada data pribadi wajib. Siswa memakai **kode** (mis. S01).
-- Ekspor data (F15) menghasilkan file JSON/CSV yang dibagikan manual oleh guru/peneliti.
+- Ekspor data (F15) menghasilkan file JSON/CSV yang dibagikan manual oleh guru/peneliti
+  (⚙️ Pengaturan → 📊 Data penelitian). CSV memakai pemisah `;` + BOM agar langsung terbaca Excel Indonesia.
+  Di APK memakai menu Bagikan (@capacitor/filesystem + @capacitor/share); di iPhone memakai menu Bagikan bawaan.

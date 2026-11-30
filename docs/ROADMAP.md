@@ -72,7 +72,7 @@ Perkiraan total: **±10 minggu** kerja paruh waktu. Sesuaikan dengan jadwal skri
 - [x] PWA (manifest, ikon, offline) + kartu "📲 Pasang di HP" di Pengaturan
 - [x] Capacitor Android → APK debug, dibuat otomatis oleh GitHub Actions (`.github/workflows/android.yml`) dan terbit di Releases `apk-terbaru`
 - [x] Deploy web (Vercel, dengan Mediator AI; GitHub Pages tanpa AI)
-- [ ] Ekspor data penelitian (F15)
+- [x] Ekspor data penelitian (F15): ⚙️ Pengaturan → 📊 Data penelitian → CSV soal, CSV refleksi, JSON (`src/lib/researchExport.ts`); skor tahap literasi ikut tercatat
 
 ## Fase 6 — Validasi & Revisi (minggu 9–10)
 - [ ] Validasi ahli materi & ahli media (lihat `EVALUASI.md`)

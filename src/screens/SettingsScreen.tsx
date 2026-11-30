@@ -4,6 +4,8 @@ import { AiError, askAi } from '../ai/client';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { useInstallPrompt } from '../lib/installPrompt';
+import { attemptsCsv, exportFileName, progressJson, reflectionsCsv, summarize } from '../lib/researchExport';
+import { saveTextFile } from '../lib/saveFile';
 import { useAiSettings } from '../store/aiSettings';
 import { useProgress } from '../store/progress';
 
@@ -47,6 +49,8 @@ export function SettingsScreen() {
       <InstallCard />
 
       <StudentCodeCard />
+
+      <ResearchDataCard />
 
       <Card className="space-y-2">
         <p className="font-bold">🤖 Mediator AI (DeepSeek)</p>
@@ -165,6 +169,57 @@ function StudentCodeCard() {
           </p>
         )}
       </form>
+    </Card>
+  );
+}
+
+/** F15 — Ekspor data penelitian: soal (CSV), refleksi (CSV), dan data lengkap (JSON). */
+function ResearchDataCard() {
+  const progress = useProgress();
+  const data = {
+    studentCode: progress.studentCode,
+    attempts: progress.attempts,
+    stars: progress.stars,
+    reflections: progress.reflections,
+  };
+  const sum = summarize(data);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const save = async (kind: string, ext: 'csv' | 'json', content: string) => {
+    const name = exportFileName(data.studentCode, kind, ext);
+    try {
+      await saveTextFile(name, content, ext === 'csv' ? 'text/csv;charset=utf-8' : 'application/json');
+      setStatus({ ok: true, text: `File ${name} siap.` });
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') return; // pengguna menutup menu Bagikan
+      setStatus({ ok: false, text: 'File gagal disimpan. Coba lagi.' });
+    }
+  };
+
+  return (
+    <Card className="space-y-2">
+      <p className="font-bold">📊 Data penelitian</p>
+      <p className="text-sm">
+        Kode {data.studentCode ?? '–'} · {sum.attempts} soal ({sum.correct} benar) · literasi {sum.literacyScore}/
+        {sum.literacyMax} · {sum.aiQuestions} tanya AI · {sum.reflections} refleksi · ±{sum.minutes} menit
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="secondary" disabled={sum.attempts === 0} onClick={() => void save('soal', 'csv', attemptsCsv(data))}>
+          ⬇ Data soal (Excel)
+        </Button>
+        <Button variant="secondary" disabled={sum.reflections === 0} onClick={() => void save('refleksi', 'csv', reflectionsCsv(data))}>
+          ⬇ Refleksi (Excel)
+        </Button>
+        <Button variant="ghost" disabled={sum.attempts === 0} onClick={() => void save('semua', 'json', progressJson(data))}>
+          ⬇ Semua (JSON)
+        </Button>
+      </div>
+      {status && (
+        <p role="status" className={`text-sm font-bold ${status.ok ? 'text-ok' : 'text-fix'}`}>
+          {status.ok ? '✓' : '✕'} {status.text}
+        </p>
+      )}
+      <p className="text-xs text-muted">Data hanya ada di perangkat ini. Unduh setelah siswa selesai belajar.</p>
     </Card>
   );
 }

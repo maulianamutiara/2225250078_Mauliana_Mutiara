@@ -116,6 +116,8 @@ function TopicRunner({ content, title }: { content: TopicContent; title: string 
       durationMs: o.durationMs,
       evidence: o.evidence,
       aiHelp: o.aiHelp,
+      score: o.score,
+      maxScore: o.maxScore,
       at: new Date().toISOString(),
     });
 

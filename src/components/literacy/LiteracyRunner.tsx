@@ -51,10 +51,11 @@ export function LiteracyRunner({ tasks, onRecord, onComplete }: LiteracyRunnerPr
   };
 
   const onProblemDone = (o: ProblemOutcome) => {
-    onRecord(stage.item.id, o);
     const item = stage.item;
     const key = item.type !== 'explain' && isRelationProblem(item) ? item.relation : undefined;
-    finishStage(stageScore(stage.score, o.correct, stage.scoring, o.answer, key));
+    const score = stageScore(stage.score, o.correct, stage.scoring, o.answer, key);
+    onRecord(stage.item.id, { ...o, score, maxScore: stage.score });
+    finishStage(score);
   };
 
   if (summary) {
@@ -175,6 +176,8 @@ export function LiteracyRunner({ tasks, onRecord, onComplete }: LiteracyRunnerPr
               misconceptions: [],
               durationMs: r.durationMs,
               evidence: r.text,
+              score: r.allChecked ? stage.score : 0,
+              maxScore: stage.score,
             });
             finishStage(r.allChecked ? stage.score : 0);
           }}

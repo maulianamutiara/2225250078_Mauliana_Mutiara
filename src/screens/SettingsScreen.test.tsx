@@ -30,3 +30,19 @@ describe('kode siswa di Pengaturan', () => {
     expect(screen.getByText(/Kode tersimpan/)).toBeInTheDocument();
   });
 });
+
+describe('data penelitian di Pengaturan', () => {
+  it('menampilkan ringkasan dan tombol unduh (nonaktif bila belum ada data)', async () => {
+    const { useProgress } = await import('../store/progress');
+    useProgress.getState().reset();
+    useProgress.getState().setStudentCode('S02');
+    render(
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <SettingsScreen />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('📊 Data penelitian')).toBeInTheDocument();
+    expect(screen.getByText(/Kode S02 · 0 soal/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Data soal/ })).toBeDisabled();
+  });
+});

@@ -28,6 +28,9 @@ export interface ProblemOutcome {
   answer?: Pair[];
   /** Catatan bantuan Asisten Belajar (jenis kesulitan, tingkat petunjuk, jenis beban) — data penelitian. */
   aiHelp?: AiTurn[];
+  /** Skor tahap literasi (diisi LiteracyRunner, bukan ProblemView). */
+  score?: number;
+  maxScore?: number;
 }
 
 interface ProblemViewProps {
