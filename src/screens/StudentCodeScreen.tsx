@@ -10,7 +10,8 @@ import { useProgress } from '../store/progress';
 export function StudentCodeScreen() {
   const navigate = useNavigate();
   const setStudentCode = useProgress((s) => s.setStudentCode);
-  const [code, setCode] = useState('');
+  const savedCode = useProgress((s) => s.studentCode);
+  const [code, setCode] = useState(savedCode ?? '');
   const ready = code.trim().length > 0;
 
   const submit = (e: FormEvent) => {

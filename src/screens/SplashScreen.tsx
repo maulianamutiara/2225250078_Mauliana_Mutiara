@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { useProgress } from '../store/progress';
 
@@ -8,7 +8,8 @@ import { useProgress } from '../store/progress';
  */
 export function SplashScreen() {
   const navigate = useNavigate();
-  const hasCode = useProgress((s) => !!s.studentCode);
+  const code = useProgress((s) => s.studentCode);
+  const hasCode = !!code;
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-4 py-8 text-center">
@@ -17,7 +18,15 @@ export function SplashScreen() {
         <span className="text-set-a">RelaSI</span> <span className="text-set-b">Pintar</span>
       </h1>
       <p className="mt-2 text-muted">Belajar relasi lewat gambar dan latihan.</p>
-      <Button block className="mt-10" onClick={() => navigate(hasCode ? '/beranda' : '/kode')}>
+      {hasCode && (
+        <p className="mt-6 flex items-center gap-2 rounded-full bg-surface px-4 py-1 font-bold">
+          👤 Kode: <span className="text-brand">{code}</span>
+          <Link to="/kode" className="inline-flex min-h-touch items-center px-2 text-sm font-normal text-brand underline">
+            Ganti
+          </Link>
+        </p>
+      )}
+      <Button block className={hasCode ? 'mt-6' : 'mt-10'} onClick={() => navigate(hasCode ? '/beranda' : '/kode')}>
         Mulai Belajar →
       </Button>
     </main>

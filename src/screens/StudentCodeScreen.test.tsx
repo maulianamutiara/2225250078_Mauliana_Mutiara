@@ -44,3 +44,17 @@ describe('kode siswa wajib', () => {
     expect(screen.getByText('Peta Belajar')).toBeInTheDocument();
   });
 });
+
+describe('kode tampil di layar pembuka', () => {
+  it('menampilkan kode yang dipakai dan bisa diganti', () => {
+    useProgress.getState().setStudentCode('S02');
+    app('/');
+    expect(screen.getByText('S02')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Ganti' }));
+    const input = screen.getByLabelText(/kode siswamu/) as HTMLInputElement;
+    expect(input.value).toBe('S02');
+    fireEvent.change(input, { target: { value: 's03' } });
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut/ }));
+    expect(useProgress.getState().studentCode).toBe('S03');
+  });
+});
