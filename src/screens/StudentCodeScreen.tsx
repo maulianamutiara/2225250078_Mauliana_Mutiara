@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
-import { useProgress } from '../store/progress';
+import { SwitchStudentConfirm } from '../components/ui/SwitchStudentConfirm';
+import { needsSwitchConfirm, useProgress } from '../store/progress';
 
 /**
  * S1b — Isi kode siswa (WAJIB, sekali saja). Muncul setelah tombol "Mulai Belajar".
@@ -10,13 +11,21 @@ import { useProgress } from '../store/progress';
 export function StudentCodeScreen() {
   const navigate = useNavigate();
   const setStudentCode = useProgress((s) => s.setStudentCode);
+  const switchStudent = useProgress((s) => s.switchStudent);
   const savedCode = useProgress((s) => s.studentCode);
+  const attempts = useProgress((s) => s.attempts);
+  const reflections = useProgress((s) => s.reflections);
   const [code, setCode] = useState(savedCode ?? '');
+  const [confirming, setConfirming] = useState(false);
   const ready = code.trim().length > 0;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!ready) return;
+    if (needsSwitchConfirm(savedCode, code, { attempts, reflections })) {
+      setConfirming(true);
+      return;
+    }
     setStudentCode(code);
     navigate('/beranda', { replace: true });
   };
@@ -30,7 +39,10 @@ export function StudentCodeScreen() {
         <input
           id="kode"
           value={code}
-          onChange={(e) => setCode(e.target.value)}
+          onChange={(e) => {
+            setCode(e.target.value);
+            setConfirming(false);
+          }}
           maxLength={10}
           autoComplete="off"
           autoFocus
@@ -39,9 +51,22 @@ export function StudentCodeScreen() {
           className="min-h-touch w-full rounded-xl border-2 border-line bg-surface px-4 text-lg uppercase focus:border-brand focus:outline-none"
         />
         <p className="text-sm text-muted">Minta kodenya ke guru. Jangan tulis nama asli.</p>
-        <Button type="submit" block disabled={!ready}>
-          Lanjut →
-        </Button>
+        {confirming ? (
+          <SwitchStudentConfirm
+            oldCode={savedCode}
+            newCode={code}
+            count={attempts.length}
+            onCancel={() => setConfirming(false)}
+            onConfirm={() => {
+              switchStudent(code);
+              navigate('/beranda', { replace: true });
+            }}
+          />
+        ) : (
+          <Button type="submit" block disabled={!ready}>
+            Lanjut →
+          </Button>
+        )}
       </form>
     </main>
   );

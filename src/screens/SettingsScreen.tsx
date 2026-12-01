@@ -8,8 +8,9 @@ import { attemptsCsv, exportFileName, progressJson, reflectionsCsv, summarize } 
 import { saveTextFile } from '../lib/saveFile';
 import { useAiSettings } from '../store/aiSettings';
 import { playSound } from '../lib/sound';
+import { SwitchStudentConfirm } from '../components/ui/SwitchStudentConfirm';
 import { usePreferences } from '../store/preferences';
-import { useProgress } from '../store/progress';
+import { needsSwitchConfirm, useProgress } from '../store/progress';
 
 /**
  * S13 — Pengaturan: kode akses kelas (opsional) dan uji koneksi Mediator AI.
@@ -136,11 +137,19 @@ function InstallCard() {
 function StudentCodeCard() {
   const savedCode = useProgress((s) => s.studentCode);
   const setStudentCode = useProgress((s) => s.setStudentCode);
+  const switchStudent = useProgress((s) => s.switchStudent);
+  const attempts = useProgress((s) => s.attempts);
+  const reflections = useProgress((s) => s.reflections);
   const [code, setCode] = useState(savedCode ?? '');
   const [saved, setSaved] = useState(false);
+  const [confirming, setConfirming] = useState(false);
 
   const save = (e: FormEvent) => {
     e.preventDefault();
+    if (needsSwitchConfirm(savedCode, code, { attempts, reflections })) {
+      setConfirming(true);
+      return;
+    }
     setStudentCode(code);
     setSaved(true);
   };
@@ -157,6 +166,7 @@ function StudentCodeCard() {
           onChange={(e) => {
             setCode(e.target.value);
             setSaved(false);
+            setConfirming(false);
           }}
           maxLength={10}
           autoComplete="off"
@@ -164,9 +174,23 @@ function StudentCodeCard() {
           className="min-h-touch w-full rounded-xl border-2 border-line bg-white px-3 uppercase focus:border-brand focus:outline-none"
         />
         <p className="text-sm text-muted">Untuk data penelitian. Pakai kode dari guru, bukan nama asli.</p>
-        <Button type="submit" variant="secondary" disabled={!code.trim()}>
-          Simpan kode
-        </Button>
+        {confirming ? (
+          <SwitchStudentConfirm
+            oldCode={savedCode}
+            newCode={code}
+            count={attempts.length}
+            onCancel={() => setConfirming(false)}
+            onConfirm={() => {
+              switchStudent(code);
+              setConfirming(false);
+              setSaved(true);
+            }}
+          />
+        ) : (
+          <Button type="submit" variant="secondary" disabled={!code.trim()}>
+            Simpan kode
+          </Button>
+        )}
         {saved && (
           <p role="status" className="font-bold text-ok">
             ✓ Kode tersimpan di perangkat ini.

@@ -13,6 +13,19 @@ interface ProgressActions {
   setStars: (topicId: string, stars: StarCount) => void;
   addReflection: (reflection: Reflection) => void;
   reset: () => void;
+  /** Ganti ke siswa lain: hapus data belajar lama agar tidak tercampur, lalu pakai kode baru. */
+  switchStudent: (code: string) => void;
+}
+
+/** Perlu konfirmasi bila kode berganti sementara perangkat masih menyimpan data siswa sebelumnya. */
+export function needsSwitchConfirm(
+  saved: string | undefined,
+  next: string,
+  data: Pick<Progress, 'attempts' | 'reflections'>,
+): boolean {
+  const clean = next.trim().toUpperCase();
+  const hasData = data.attempts.length > 0 || data.reflections.length > 0;
+  return hasData && !!clean && clean !== (saved ?? '');
 }
 
 export type ProgressStore = Progress & ProgressActions;
@@ -49,6 +62,11 @@ export const useProgress = create<ProgressStore>()((set, get) => {
     reset: () => {
       set({ ...emptyProgress, studentCode: undefined });
       removeKey(STORAGE_KEY);
+    },
+    switchStudent: (code) => {
+      const clean = code.trim().toUpperCase();
+      set({ ...emptyProgress, studentCode: clean || undefined });
+      persist();
     },
   };
 });
