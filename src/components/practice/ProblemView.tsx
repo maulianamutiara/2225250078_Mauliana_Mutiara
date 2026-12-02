@@ -174,8 +174,8 @@ export function ProblemView({ problem, onDone, context }: ProblemViewProps) {
       {isRelationProblem(problem) && problem.story && <StoryText problem={problem} />}
       {isRelationProblem(problem) && problem.show && <ShownRepresentation problem={problem} />}
 
+      {/* Kalimat soal langsung di atas tempat menjawab (hindari split attention). */}
       <p className="text-lg font-bold">{problem.prompt}</p>
-      <FunctionChips ids={functionsFor(problem)} />
 
       {/* Area jawaban: pilihan ganda */}
       {problem.type === 'mcq' && (
@@ -425,6 +425,9 @@ export function ProblemView({ problem, onDone, context }: ProblemViewProps) {
           </Button>
         </div>
       )}
+
+      {/* Fungsi kognitif (RMT) di bawah, agar tidak memisahkan soal dari tempat menjawab. */}
+      <FunctionChips ids={functionsFor(problem)} />
     </div>
   );
 }
