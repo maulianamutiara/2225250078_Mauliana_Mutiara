@@ -31,7 +31,6 @@ export function ExplainStageView({ stage, context, onDone }: ExplainStageViewPro
   return (
     <div className="space-y-4">
       <p className="text-lg font-bold">{stage.prompt}</p>
-      <FunctionChips ids={stage.functions ?? ['evidence']} />
 
       <label htmlFor={`jelaskan-${stage.id}`} className="sr-only">
         Penjelasanmu
@@ -96,6 +95,7 @@ export function ExplainStageView({ stage, context, onDone }: ExplainStageViewPro
           </Button>
         </div>
       )}
+      <FunctionChips ids={stage.functions ?? ['evidence']} />
     </div>
   );
 }
