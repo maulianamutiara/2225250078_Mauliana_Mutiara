@@ -1,6 +1,6 @@
 # Hasil Uji Coba Instrumen Literasi Matematika — Subjek S01
 
-> Tanggal pindai lembar jawaban: 18 November 2026. Nama siswa **tidak** ditulis di repositori publik ini;
+> Nama siswa **tidak** ditulis di repositori publik ini;
 > lembar asli (scan) disimpan di Google Drive sesuai arahan dosen.
 > Skor dihitung dengan **Pedoman Penskoran** dari pemilik proyek (maks 6 per soal, total 24).
 > Tahap di aplikasi (`src/content/topic7.ts`) sudah sama dengan pedoman tersebut.
