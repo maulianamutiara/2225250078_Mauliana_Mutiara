@@ -61,7 +61,12 @@ function json(status: number, body: unknown, headers: Record<string, string>): R
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-export async function handleChat(req: Request, env: ProxyEnv, fetchImpl: typeof fetch = fetch): Promise<Response> {
+export async function handleChat(
+  req: Request,
+  env: ProxyEnv,
+  fetchImpl: typeof fetch = fetch,
+  retryDelayMs = 1200,
+): Promise<Response> {
   const origin = req.headers.get('origin');
   const allowed = (env.ALLOWED_ORIGINS ?? '')
     .split(',')
@@ -99,32 +104,50 @@ export async function handleChat(req: Request, env: ProxyEnv, fetchImpl: typeof 
     .filter(Boolean);
   if (models.length === 0) models.push('deepseek-chat');
   let openRouter = false;
+  let gemini = false;
   try {
-    openRouter = new URL(base).host.endsWith('openrouter.ai');
+    const host = new URL(base).host;
+    openRouter = host.endsWith('openrouter.ai');
+    gemini = host.endsWith('generativelanguage.googleapis.com');
   } catch {
     /* alamat tidak sah → ditangani saat fetch */
   }
-  let upstream: Response;
-  try {
-    upstream = await fetchImpl(`${base}/chat/completions`, {
+  const thinking = openRouter || gemini;
+
+  const send = (model: string) =>
+    fetchImpl(`${base}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: models[0],
-        // OpenRouter: DEEPSEEK_MODEL boleh berisi beberapa model dipisah koma → cadangan otomatis
-        // bila model pertama sibuk (429) atau gagal.
+        model,
+        // OpenRouter: beberapa model dipisah koma → cadangan otomatis di sisi OpenRouter.
         ...(openRouter && models.length > 1 ? { models } : {}),
         messages: buildServerMessages(parsed),
-        // Model "berpikir" di OpenRouter memakai sebagian jatah token untuk berpikir → beri ruang lebih,
-        // minta berpikir singkat, dan jangan kirim isi pikirannya (hanya jawaban akhir yang dipakai).
-        max_tokens: openRouter ? MAX_TOKENS[parsed.task] + 3000 : MAX_TOKENS[parsed.task],
+        // Model "berpikir" memakai sebagian jatah token untuk berpikir → beri ruang lebih, minta berpikir singkat.
+        max_tokens: thinking ? MAX_TOKENS[parsed.task] + 3000 : MAX_TOKENS[parsed.task],
         ...(openRouter ? { reasoning: { effort: 'low', exclude: true } } : {}),
+        ...(gemini ? { reasoning_effort: 'low' } : {}),
         temperature: 0.4,
         stream: false,
         ...(parsed.task === 'mediator' ? { response_format: { type: 'json_object' } } : {}),
       }),
     });
-  } catch {
+
+  // Model sibuk/penuh (429, 5xx) → coba model berikutnya di DEEPSEEK_MODEL; bila hanya satu model, ulangi sekali.
+  const busy = (status: number) => status === 429 || status >= 500;
+  const queue = openRouter ? [models[0]] : models.length > 1 ? models : [models[0], models[0]];
+  let upstream: Response | undefined;
+  for (let i = 0; i < queue.length; i++) {
+    if (i > 0) await new Promise((r) => setTimeout(r, retryDelayMs));
+    try {
+      upstream = await send(queue[i]);
+    } catch {
+      upstream = undefined;
+      continue;
+    }
+    if (upstream.ok || !busy(upstream.status)) break;
+  }
+  if (!upstream) {
     // Gagal terhubung: tunjukkan apakah DEEPSEEK_BASE_URL berupa alamat yang sah (tanpa kunci).
     let provider = 'alamat-tidak-sah';
     try {

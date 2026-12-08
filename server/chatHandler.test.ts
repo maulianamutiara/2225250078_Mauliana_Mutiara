@@ -146,3 +146,24 @@ describe('aplikasi Android (APK)', () => {
     expect(res.headers.get('access-control-allow-origin')).toBe('https://localhost');
   });
 });
+
+describe('model sibuk: coba ulang / pindah ke cadangan', () => {
+  const busy = () => new Response(JSON.stringify({ error: { message: 'high demand' } }), { status: 503 });
+  const ok = () => new Response(JSON.stringify({ choices: [{ message: { content: 'siap' } }] }), { status: 200 });
+
+  it('Gemini: model pertama penuh → model kedua dipakai', async () => {
+    const f = vi.fn().mockResolvedValueOnce(busy()).mockResolvedValueOnce(ok()) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
+    const e = { ...env, DEEPSEEK_BASE_URL: 'https://generativelanguage.googleapis.com/v1beta/openai', DEEPSEEK_MODEL: 'm-satu, m-dua' };
+    const res = await handleChat(post({ ...body, task: 'ping' }), e, f, 0);
+    expect(res.status).toBe(200);
+    expect(JSON.parse((f.mock.calls[1] as [string, RequestInit])[1].body as string).model).toBe('m-dua');
+    expect(JSON.parse((f.mock.calls[0] as [string, RequestInit])[1].body as string).reasoning_effort).toBe('low');
+  });
+
+  it('satu model penuh → diulang sekali, lalu pesan alasan diteruskan', async () => {
+    const f = vi.fn(async () => busy()) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
+    const res = await handleChat(post(body), env, f, 0);
+    expect(f).toHaveBeenCalledTimes(2);
+    expect(await res.json()).toMatchObject({ error: 'upstream', status: 503, reason: 'high demand' });
+  });
+});
