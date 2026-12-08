@@ -139,8 +139,19 @@ export async function handleChat(req: Request, env: ProxyEnv, fetchImpl: typeof 
     // Keterangan diagnosis untuk guru: layanan yang dihubungi + kode status. Tanpa kunci, tanpa isi galat.
     const diag = { provider: new URL(base).host, status: upstream.status };
     // Isi galat dari layanan AI hanya dicatat di log server (Vercel → Logs), tidak dikirim ke browser.
-    const detail = (await upstream.text().catch(() => '')).slice(0, 300).split(apiKey).join('[kunci]');
+    const raw = (await upstream.text().catch(() => '')).split(apiKey).join('[kunci]');
+    const detail = raw.slice(0, 300);
     console.error(`[chat] layanan AI menolak (${diag.provider} ${diag.status}): ${detail}`);
+    // Pesan singkat dari layanan AI (mis. "model not found", "overloaded") untuk diagnosis guru — tanpa kunci.
+    let reason: string | undefined;
+    try {
+      const j = JSON.parse(raw) as unknown;
+      const e = (Array.isArray(j) ? j[0] : j) as { error?: { message?: unknown } } | undefined;
+      if (typeof e?.error?.message === 'string') reason = e.error.message.slice(0, 160);
+    } catch {
+      /* bukan JSON */
+    }
+    Object.assign(diag, reason ? { reason } : {});
     if (upstream.status === 402) return json(402, { error: 'balance', ...diag }, headers);
     if (upstream.status === 429) return json(429, { error: 'rate', ...diag }, headers);
     if (upstream.status === 401 || upstream.status === 403) return json(502, { error: 'upstream-auth', ...diag }, headers);
