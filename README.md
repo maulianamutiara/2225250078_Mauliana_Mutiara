@@ -9,8 +9,22 @@ mengelola beban intrinsik, dan mendorong beban germane. Berjalan di **web (PWA)*
 **Android** dari satu basis kode.
 
 ## Status
-**Fase 1 selesai** (kerangka proyek): layar pembuka, Peta Belajar, penyimpanan progres.
-Materi dan latihan dibangun pada fase berikutnya — lihat `docs/ROADMAP.md`.
+✅ **Aplikasi selesai dan siap dipakai** — web, Android (APK), dan iPhone (lewat Safari).
+
+Fitur utama:
+- **Materi Relasi** (Topik 0–6) dengan animasi konsep: panah → pasangan berurutan → diagram Kartesius,
+  lengkap dengan kontrol ▶ ⏸ ⏭ ↺.
+- **Latihan interaktif**: diagram panah (seret atau ketuk A lalu B), pasangan berurutan, Kartesius,
+  dengan umpan balik spesifik (kesalahan M1–M7), hint bertahap, dan pembahasan.
+- **Soal Literasi Matematika** bertahap (Topik 7) dengan skor per tahap sesuai pedoman penskoran.
+- **Model RMT**: kartu 🛠️ Alat Berpikir (psychological tools), label fungsi kognitif, fase RMT,
+  bukti logis, dan jurnal refleksi.
+- **🤖 Asisten Belajar (AI)**: membimbing bertahap sesuai jenis kesulitan dan beban kognitif,
+  tanpa memberi jawaban akhir; kunci API aman di server.
+- **Data penelitian**: kode siswa, ekspor data soal dan refleksi ke Excel/JSON.
+- **Bisa dipasang di HP** dan materi tetap jalan tanpa internet.
+
+Rincian dan riwayat pengerjaan: `docs/ROADMAP.md`.
 
 ## Link
 - **Aplikasi + Mediator AI (Vercel):** https://2225250078-mauliana-mutiara.vercel.app
