@@ -47,6 +47,8 @@ export function describeProblem(problem: Problem): string {
     lines.push(`Himpunan A = {${setA.join(', ')}}`);
     lines.push(`Himpunan B = {${setB.join(', ')}}`);
     lines.push(`Aturan relasi: "${rule}"`);
+    // Arah relasi: anggota A di depan aturan, anggota B di belakang (mencegah AI membalik arah).
+    lines.push(`Cara membaca: pasangan (a, b) memenuhi relasi bila "a ${rule} b", dengan a dari A dan b dari B.`);
     lines.push(`Bentuk jawaban: ${answerForm[problem.type]}`);
   }
   lines.push(`Fungsi kognitif yang dilatih: ${functionNames(functionsFor(problem))}`);

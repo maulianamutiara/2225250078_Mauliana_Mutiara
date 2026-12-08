@@ -167,3 +167,12 @@ describe('konteks soal untuk Mediator (RMT)', () => {
     expect(r.task).toBe('reflection');
   });
 });
+
+describe('arah relasi untuk AI', () => {
+  it('konteks soal menjelaskan cara membaca relasi (a dari A, b dari B)', () => {
+    const p = byId('P2-3');
+    const req = buildMediatorRequest(p, {}, [], 'hai', { difficulty: 'start', hintLevel: 1 });
+    expect(req.context).toContain('"a dua kali dari b", dengan a dari A dan b dari B');
+    expect(MEDIATOR_SYSTEM).toContain('Jangan membalik arah');
+  });
+});
